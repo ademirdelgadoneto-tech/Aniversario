@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Aniversário! 🎂</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+</head>
+<body>
+
+  <!-- Partículas de fundo -->
+  <div id="particles"></div>
+
+  <!-- Glitter de fundo -->
+  <div id="glitter-container"></div>
+
+  <!-- Corações flutuantes -->
+  <div id="hearts-container"></div>
+
+  <main class="card-wrapper">
+    <div class="card" id="mainCard">
+
+      <!-- Cabeçalho -->
+      <div class="card-header">
+        <p class="subtitle">🎉 Hoje é um dia muito especial</p>
+        <h1 class="title">Feliz <span class="highlight">22 Anos!</span></h1>
+        <p class="date-tag">25 de Março</p>
+      </div>
+
+      <!-- Player de Música -->
+      <div class="music-player" id="musicPlayer">
+        <div class="music-cover" id="coverArt">
+          <div class="vinyl"></div>
+          <span class="music-icon">🎵</span>
+        </div>
+        <div class="music-info">
+          <p class="song-title" id="songTitle">Nossa Música</p>
+          <p class="song-artist" id="songArtist">— Adicione sua música —</p>
+        </div>
+        <button class="play-btn" id="playBtn" onclick="toggleMusic()">
+          <span id="playIcon">▶</span>
+        </button>
+        <!-- Para usar sua própria música, coloque o arquivo na mesma pasta e troque o src abaixo -->
+        <audio id="audioPlayer" loop>
+          <source src="musica.mp3" type="audio/mpeg"> 
+        </audio>
+      </div>
+
+      <!-- Slideshow de Imagens -->
+      <div class="slideshow-wrapper">
+        <div class="slideshow" id="slideshow">
+
+          <!-- ===== ADICIONE SUAS FOTOS AQUI ===== -->
+          <!-- Substitua os src abaixo pelos caminhos das suas fotos -->
+          <!-- Exemplo: <img src="foto1.jpg" class="slide active" alt="Foto 1"> -->
+<img src="foto (1).jpeg" class="slide active" alt="Foto 1">
+<img src="foto (2).jpeg" class="slide" alt="Foto 2">
+<img src="foto (3).jpeg" class="slide" alt="Foto 3">
+<img src="foto (4).jpeg" class="slide" alt="Foto 4">
+<img src="foto (5).jpeg" class="slide" alt="Foto 5">
+<img src="foto (6).jpeg" class="slide" alt="Foto 6">
+<img src="foto (7).jpeg" class="slide" alt="Foto 7">
+        </div>
+
+        <!-- Indicadores do slideshow -->
+        <div class="slide-indicators" id="indicators"></div>
+
+        <!-- Botões de navegação -->
+        <button class="slide-nav prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="slide-nav next" onclick="changeSlide(1)">&#10095;</button>
+
+        <!-- Corações decorativos no slideshow -->
+        <span class="deco-heart h1">♥</span>
+        <span class="deco-heart h2">♥</span>
+        <span class="deco-heart h3">♥</span>
+      </div>
+
+      <!-- Contador de Tempo -->
+      <div class="counter-section">
+        <p class="counter-label" id="counterLabel">🎉 Faltam para o aniversário</p>
+        <div class="counter-display" id="ageCounter">
+          <div class="counter-unit"><span id="years">0</span><small>dias</small></div>
+          <div class="counter-sep">·</div>
+          <div class="counter-unit"><span id="months">0</span><small>horas</small></div>
+          <div class="counter-sep">·</div>
+          <div class="counter-unit"><span id="days">0</span><small>minutos</small></div>
+          <div class="counter-sep">·</div>
+          <div class="counter-unit"><span id="secs">0</span><small>segundos</small></div>
+        </div>
+      </div>
+
+      <!-- Mensagem -->
+      <div class="message-section">
+        <div class="message-card">
+          <p class="message-text" id="messageText">
+            "dia do amor da minha vida.
+         dia daquele que alegra meus dias, que é dono dos meus sorrisos e que me enche de orgulho. 
+           você me faz ter a honra de acordar e ficar feliz apenas por saber que tenho você. 
+            você melhora meus dias antes mesmo deles precisarem serem melhorados. me sinto o homem mais amado,
+             admirado e sortudo do mundo. de todas as minhas orações, você foi a mais bonita, a mais gentil e a mais certeira.
+              Deus soube que eu precisava de você, que eu precisava de nós. muito obrigada por tudo e por tanto,
+               me faltam palavras e ate mesmo ações para agradecer o bem que você me faz. você é a razão de tudo de bom que me acontece,
+                você está em tudo. que sorte a minha poder te ter, poder te chamar de meu amor e poder estar com você nesse dia tão especial.
+                 conta comigo sempre que precisar, meu principe. sempre foi e será você. eu te amo! 💘"
+          </p>
+          <!-- Você pode editar a mensagem acima -->
+        </div>
+      </div>
+
+      <!-- Nome do aniversariante -->
+      <div class="name-section">
+        <p class="from-text">Com carinho,</p>
+        <p class="name-text">Vitor 💝</p>
+        <!-- Troque "Seu amigo(a)" pelo seu nome -->
+      </div>
+
+      <!-- Botão de chuva de confetes -->
+      <button class="confetti-btn" onclick="launchConfetti()">
+        🎊 Celebrar!
+      </button>
+
+    </div>
+  </main>
+   <footer class="watermark">
+    <img
+      src="goku-black.png"
+      alt="Goku Black"
+      class="watermark-img"
+      onerror="this.style.display='none'"
+    />
+    <span class="watermark-text">feito pelo ademiro<span class="watermark-emojis">🌪️🎀</span></span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
